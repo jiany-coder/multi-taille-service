@@ -9,6 +9,9 @@ import { Faq } from "@/components/Faq";
 import { breadcrumbSchema, faqSchema, serviceSchema, localBusinessSchema } from "@/data/site";
 import { SERVICES_BY_SLUG, SERVICES } from "@/data/services";
 import { LOCAL_PAGES } from "@/data/localPages";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { Avis } from "@/components/Avis";
+import { articlesFor } from "@/data/related";
 
 export default function LocalPage({ page }) {
   const service = SERVICES_BY_SLUG[page.serviceSlug];
@@ -167,27 +170,6 @@ export default function LocalPage({ page }) {
         </div>
       </section>
 
-      {/* DÉROULEMENT */}
-      <section className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20">
-        <Reveal>
-          <p className="overline-tag mb-4">Simple et direct</p>
-          <h2 className="font-serif text-3xl font-semibold tracking-tight text-forest sm:text-4xl">
-            Comment se passe une intervention à {page.city} ?
-          </h2>
-        </Reveal>
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {service.steps.map((st, i) => (
-            <Reveal key={st.t} delay={i * 0.08}>
-              <div data-testid={`local-step-${page.slug}-${i}`}>
-                <span className="font-serif text-6xl font-semibold text-forest/15">0{i + 1}</span>
-                <h3 className="mt-2 font-serif text-2xl font-semibold text-forest">{st.t}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal/65">{st.d}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
       {/* COMMUNES PROCHES */}
       <section data-testid={`local-communes-${page.slug}`} className="mx-auto max-w-7xl px-6 pb-16 sm:px-10">
         <Reveal>
@@ -241,6 +223,9 @@ export default function LocalPage({ page }) {
           )}
         </div>
       </section>
+
+      <RelatedLinks title={`Nos conseils pour votre ${page.shortName.toLowerCase()} à ${page.city}`} items={articlesFor(page.serviceSlug, page.slug, 3)} testid={`related-articles-${page.slug}`} />
+      <Avis count={2} offset={page.slug.length % 3} testid={`avis-${page.slug}`} />
 
       <Faq items={page.faq} title={`${page.shortName} à ${page.city} : vos questions`} testid={`faq-local-${page.slug}`} />
 

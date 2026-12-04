@@ -8,6 +8,9 @@ import { Faq } from "@/components/Faq";
 import { SITE, localBusinessSchema, breadcrumbSchema, faqSchema } from "@/data/site";
 import { ARTICLES, ARTICLES_BY_SLUG } from "@/data/articles";
 import NotFound from "@/pages/NotFound";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { Avis } from "@/components/Avis";
+import { relatedArticles, localPagesForArticle } from "@/data/related";
 
 export default function ArticlePage() {
   const { slug } = useParams();
@@ -130,6 +133,10 @@ export default function ArticlePage() {
           </Reveal>
         )}
       </article>
+
+      <RelatedLinks title="À lire aussi" items={relatedArticles(article, 5)} testid={`related-${article.slug}`} />
+      <RelatedLinks title="Nous intervenons près de chez vous" items={localPagesForArticle(article, 3)} testid={`related-local-${article.slug}`} />
+      <Avis count={1} offset={article.slug.length % 3} testid={`avis-${article.slug}`} />
 
       {article.faq && <Faq items={article.faq} title="Vos questions sur le sujet" testid={`faq-article-${article.slug}`} />}
 

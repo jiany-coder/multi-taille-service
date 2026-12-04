@@ -10,6 +10,9 @@ import { Marquee } from "@/components/Marquee";
 import { Faq } from "@/components/Faq";
 import { SITE, CITIES, ZONES, localBusinessSchema, faqSchema } from "@/data/site";
 import { SERVICES } from "@/data/services";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { Avis } from "@/components/Avis";
+import { featuredArticles } from "@/data/related";
 import { LOCAL_PAGES } from "@/data/localPages";
 
 const ICONS = {
@@ -267,6 +270,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Avis count={3} testid="home-avis" />
+      <RelatedLinks title="Nos conseils d'élagueur et de jardinier" items={featuredArticles(6)} testid="home-conseils" />
 
       <Faq items={HOME_FAQ} title="Les questions qu'on nous pose souvent" testid="home-faq" />
 

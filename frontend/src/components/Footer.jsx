@@ -3,6 +3,7 @@ import { Phone, MapPin } from "lucide-react";
 import { SITE, ZONES, CITIES } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { LOCAL_PAGES } from "@/data/localPages";
+import { featuredArticles } from "@/data/related";
 
 export const Footer = () => (
   <footer data-testid="site-footer" className="grain bg-forest-deep text-bone">
@@ -68,6 +69,17 @@ export const Footer = () => (
             {ZONES.join(" · ")}
           </p>
         </div>
+      </div>
+      <div className="mt-12 border-t border-white/10 pt-8">
+        <h3 className="overline-tag mb-4">Conseils d'élagueur et de jardinier</h3>
+        <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredArticles(6).map((a) => (
+            <li key={a.to}>
+              <Link to={a.to} className="link-underline text-sm text-bone/75 hover:text-bone">{a.label}</Link>
+            </li>
+          ))}
+          <li><Link to="/zone-d-intervention" className="link-underline text-sm font-semibold text-bone">Toutes nos zones d'intervention</Link></li>
+        </ul>
       </div>
       <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-bone/45 sm:flex-row sm:items-center sm:justify-between">
         <span>© 2026 {SITE.name}, Lisieux, Pays d'Auge. Tous droits réservés.</span>

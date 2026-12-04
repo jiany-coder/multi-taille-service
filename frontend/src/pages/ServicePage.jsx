@@ -9,6 +9,9 @@ import { Faq } from "@/components/Faq";
 import { SITE, CITIES, breadcrumbSchema, faqSchema, serviceSchema, localBusinessSchema } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { LOCAL_PAGES } from "@/data/localPages";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { Avis } from "@/components/Avis";
+import { articlesFor } from "@/data/related";
 
 export default function ServicePage({ service }) {
   const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 4);
@@ -173,6 +176,9 @@ export default function ServicePage({ service }) {
           ))}
         </div>
       </section>
+
+      <RelatedLinks title={`Conseils : ${service.name.toLowerCase()}`} items={articlesFor(service.slug, service.slug, 6)} testid={`related-articles-${service.slug}`} />
+      <Avis count={3} testid={`avis-${service.slug}`} />
 
       <Faq items={service.faq} testid={`faq-service-${service.slug}`} />
 
