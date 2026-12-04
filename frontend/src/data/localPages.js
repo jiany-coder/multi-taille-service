@@ -1,4 +1,5 @@
 import { LOCAL_PAGES_RING } from "./localPagesRing";
+import { applyUnique } from "./localUnique";
 const BASE_LOCAL_PAGES = [
   {
     slug: "elagage-lisieux",
@@ -1621,6 +1622,6 @@ const BASE_LOCAL_PAGES = [
 
 const _key = (p) => `${p.serviceSlug}|${p.citySlug}`;
 const _seen = new Set(BASE_LOCAL_PAGES.map(_key));
-export const LOCAL_PAGES = [...BASE_LOCAL_PAGES, ...LOCAL_PAGES_RING.filter((p) => !_seen.has(_key(p)))];
+export const LOCAL_PAGES = [...BASE_LOCAL_PAGES, ...LOCAL_PAGES_RING.filter((p) => !_seen.has(_key(p)))].map(applyUnique);
 
 export const LOCAL_PAGES_BY_SLUG = Object.fromEntries(LOCAL_PAGES.map((p) => [p.slug, p]));
