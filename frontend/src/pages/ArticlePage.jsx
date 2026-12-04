@@ -108,6 +108,15 @@ export default function ArticlePage() {
         </Reveal>
 
         <Reveal className="mt-14">
+          <aside data-testid={`author-${article.slug}`} className="rounded-lg border border-charcoal/10 bg-cream/60 p-6">
+            <p className="font-serif text-xl font-semibold text-forest">Écrit à partir de nos chantiers</p>
+            <p className="mt-2 text-sm leading-relaxed text-charcoal/70">
+              Cet article est rédigé par l'équipe de {SITE.name}, élagueur, jardinier et paysagiste basé à Lisieux. Les conseils viennent de ce que nous constatons sur le terrain dans le Pays d'Auge : essences locales, sols argileux et humides, vent venu de la Manche. Dernière mise à jour : {article.dateLabel}. Un doute sur un arbre ou une haie ? Appelez-nous au {SITE.phoneDisplay}.
+            </p>
+          </aside>
+        </Reveal>
+
+        <Reveal className="mt-14">
           <h2 className="font-serif text-2xl font-semibold tracking-tight text-forest">Pour aller plus loin</h2>
           <div className="mt-5 space-y-3">
             {article.links.map((l) => (
