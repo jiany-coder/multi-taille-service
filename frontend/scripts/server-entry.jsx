@@ -24,7 +24,7 @@ export const meta = () => ({
   phone: SITE.phoneDisplay,
   services: SERVICES.map((s) => ({ url: `/${s.slug}`, name: s.name })),
   local: LOCAL_PAGES.map((p) => ({ url: `/${p.slug}`, name: p.title })),
-  articles: ARTICLES.map((a) => ({ url: `/conseils/${a.slug}`, name: a.title })),
+  articles: ARTICLES.map((a) => ({ url: `/conseils/${a.slug}`, name: a.title, date: a.date })),
 });
 
 export function render(url) {
