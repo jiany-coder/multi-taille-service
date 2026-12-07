@@ -1622,6 +1622,13 @@ const BASE_LOCAL_PAGES = [
 
 const _key = (p) => `${p.serviceSlug}|${p.citySlug}`;
 const _seen = new Set(BASE_LOCAL_PAGES.map(_key));
-export const LOCAL_PAGES = [...BASE_LOCAL_PAGES, ...LOCAL_PAGES_RING.filter((p) => !_seen.has(_key(p)))].map(applyUnique);
+const _ALL = [...BASE_LOCAL_PAGES, ...LOCAL_PAGES_RING.filter((p) => !_seen.has(_key(p)))].map(applyUnique);
+// Index resserre : Lisieux (toutes les pages) + communes clés (élagage, jardinier). Le reste est redirigé en 301.
+const KEEP_CITIES = ["orbec", "vimoutiers", "falaise", "livarot", "pont-l-eveque", "cabourg", "mezidon", "saint-pierre-en-auge"];
+const KEEP_SERVICES = ["elagage", "jardinier"];
+const _keep = (p) => p.citySlug === "lisieux" || (KEEP_CITIES.includes(p.citySlug) && KEEP_SERVICES.includes(p.serviceSlug));
+export const LOCAL_PAGES = _ALL.filter(_keep);
+const _hub = (p) => (_ALL.find((q) => q.citySlug === "lisieux" && q.serviceSlug === p.serviceSlug) || {}).slug;
+export const PRUNED_REDIRECTS = _ALL.filter((p) => !_keep(p)).map((p) => ({ from: `/${p.slug}`, to: _hub(p) ? `/${_hub(p)}` : "/zone-d-intervention" }));
 
 export const LOCAL_PAGES_BY_SLUG = Object.fromEntries(LOCAL_PAGES.map((p) => [p.slug, p]));
