@@ -119,6 +119,13 @@ const lastmodOf = (u) => (M.articles.find((a) => a.url === u) || {}).date || SIT
 fs.writeFileSync(path.join(buildDir, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   list.map((u) => `<url><loc>${SITE}${u === "/" ? "/" : u}</loc><lastmod>${lastmodOf(u)}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
+// Redirections 301 : anciennes pages fusionnées + pages écartées de l'index, sans chaînes de redirection.
+const redir = new Map((M.redirects || []).map((r) => [r.from, r.to]));
+const oldRules = fs.existsSync(path.join(buildDir, "_redirects")) ? fs.readFileSync(path.join(buildDir, "_redirects"), "utf8").split("\n").map((l) => l.trim().split(/\s+/)).filter((p) => p.length >= 2 && p[0].startsWith("/")) : [];
+for (const [from, to] of oldRules) if (!redir.has(from)) redir.set(from, to);
+const liveUrls = new Set(list);
+const finalTarget = (t, n = 0) => (redir.has(t) && !liveUrls.has(t) && n < 6 ? finalTarget(redir.get(t), n + 1) : t);
+fs.writeFileSync(path.join(buildDir, "_redirects"), [...redir].filter(([f]) => !liveUrls.has(f)).map(([f, t]) => `${f} ${finalTarget(t)} 301`).join("\n") + "\n");
 fs.writeFileSync(path.join(buildDir, "robots.txt"),
   INDEXABLE ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` : `User-agent: *\nDisallow: /\n`);
 fs.writeFileSync(path.join(buildDir, "llms.txt"), [
