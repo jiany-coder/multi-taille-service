@@ -4,6 +4,11 @@ export const SITE = {
   tel: "tel:+33767234123",
   phoneIntl: "+33767234123",
   city: "Lisieux",
+  street: "1 rue Paul Banaston, CS 67220",
+  postalCode: "14100",
+  legalOwner: "Ismaël Elfrich",
+  siret: "91273210400019",
+  siretDisplay: "912 732 104 00019",
   region: "Pays d'Auge",
   slogan: "Appel direct, réponse rapide — Devis gratuit",
   baseUrl: (process.env.REACT_APP_SITE_URL || "https://multi-taille-services.online").replace(/\/$/, ""),
@@ -56,12 +61,15 @@ export const localBusinessSchema = () => ({
   image: `${SITE.baseUrl}/images/logo.webp`,
   address: {
     "@type": "PostalAddress",
+    streetAddress: SITE.street,
+    postalCode: SITE.postalCode,
     addressLocality: "Lisieux",
     addressRegion: "Normandie",
     addressCountry: "FR",
   },
   areaServed: ZONES.map((z) => ({ "@type": "City", name: z })),
   priceRange: "€€",
+  identifier: { "@type": "PropertyValue", propertyID: "SIRET", value: SITE.siret },
 });
 
 export const breadcrumbSchema = (items) => ({
