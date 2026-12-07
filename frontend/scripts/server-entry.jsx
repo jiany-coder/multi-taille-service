@@ -4,8 +4,8 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router";
 import { AppRoutes } from "../src/App";
 import { SERVICES } from "../src/data/services";
-import { LOCAL_PAGES } from "../src/data/localPages";
-import { ARTICLES } from "../src/data/articles";
+import { LOCAL_PAGES, PRUNED_REDIRECTS } from "../src/data/localPages";
+import { ARTICLES, ARTICLE_REDIRECTS } from "../src/data/articles";
 import { SITE } from "../src/data/site";
 
 export function routes() {
@@ -24,6 +24,7 @@ export const meta = () => ({
   phone: SITE.phoneDisplay,
   services: SERVICES.map((s) => ({ url: `/${s.slug}`, name: s.name })),
   local: LOCAL_PAGES.map((p) => ({ url: `/${p.slug}`, name: p.title })),
+  redirects: [...PRUNED_REDIRECTS, ...ARTICLE_REDIRECTS],
   articles: ARTICLES.map((a) => ({ url: `/conseils/${a.slug}`, name: a.title, date: a.date })),
 });
 

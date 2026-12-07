@@ -2885,6 +2885,23 @@ const nouveaux = NOUVEAUX_ARTICLES.map((a) => {
   return x ? { ...a, sections: [...a.sections, ...x.sections], faq: [...(a.faq || []), ...(x.faq || [])] } : a;
 });
 
-export const ARTICLES = [...avecLiens, ...nouveaux];
+const _TOUS = [...avecLiens, ...nouveaux];
+// Articles fusionnés dans un article plus complet (même intention) : 301 vers le principal.
+const _FUSION = {
+  "prairie-fleurie-ou-pelouse-jardin": "semer-pelouse-automne-reussite",
+  "taille-haie-laurier-erreurs": "quand-tailler-sa-haie-en-normandie",
+  "bois-de-chauffage-apres-abattage": "abattage-demontage-arbre-pres-maison",
+  "creer-mare-jardin-normandie": "creer-jardin-paysager-pays-d-auge",
+  "carres-potager-surelevees-installer": "creer-jardin-paysager-pays-d-auge",
+  "arrosage-automatique-installer-jardin": "creer-jardin-paysager-pays-d-auge",
+  "terrasse-bois-ou-pierre-jardin-normand": "creer-jardin-paysager-pays-d-auge",
+  "robot-tondeuse-ou-prestation-tonte": "tonte-pelouse-hauteur-frequence-pays-d-auge",
+  "entretien-jardin-residence-secondaire-cabourg": "jardin-bord-de-mer-cabourg-dives-sable-vent",
+  "gui-sur-arbre-pommier-que-faire": "tailler-un-pommier-pays-d-auge",
+  "elagage-peuplier-saule-vallee": "entretenir-arbres-propriete-en-vallee",
+  "cloture-vegetale-ou-grillage": "planter-haie-champetre-bocage-normand",
+};
+export const ARTICLES = _TOUS.filter((a) => !_FUSION[a.slug]);
+export const ARTICLE_REDIRECTS = Object.entries(_FUSION).map(([s, t]) => ({ from: `/conseils/${s}`, to: `/conseils/${t}` }));
 
 export const ARTICLES_BY_SLUG = Object.fromEntries(ARTICLES.map((a) => [a.slug, a]));
