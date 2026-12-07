@@ -54,7 +54,7 @@ export default function Home() {
     <>
       <Seo
         title="Élagueur, jardinier et paysagiste à Lisieux | Multi Taille"
-        description="Multi Taille Services : élagueur, jardinier et paysagiste à Lisieux et dans le Pays d'Auge. Élagage, abattage, taille de haie, entretien de jardin. Devis gratuit : 07 67 23 41 23."
+        description="Élagueur, jardinier et paysagiste à Lisieux et dans le Pays d'Auge. Élagage, abattage, taille de haie, entretien de jardin. Devis gratuit : 07 67 23 41 23."
         path="/"
         schemas={schemas}
       />
@@ -177,7 +177,7 @@ export default function Home() {
             </h2>
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {CITIES.map((c, i) => {
+            {CITIES.filter((c) => LOCAL_PAGES.some((p) => p.citySlug === c.slug)).map((c, i) => {
               const pages = LOCAL_PAGES.filter((p) => p.citySlug === c.slug);
               return (
                 <Reveal key={c.slug} delay={i * 0.08}>
@@ -202,7 +202,7 @@ export default function Home() {
           <Reveal delay={0.2}>
             <p className="mt-10 text-sm font-semibold uppercase tracking-widest text-charcoal/45">Nous intervenons également à</p>
             <div className="mt-4 flex flex-wrap gap-2.5">
-              {ZONES.filter((z) => !CITIES.some((c) => c.name === z)).map((z) => (
+              {ZONES.filter((z) => !CITIES.some((c) => c.name === z && LOCAL_PAGES.some((p) => p.citySlug === c.slug))).map((z) => (
                 <span key={z} data-testid={`zone-chip-${z.toLowerCase().replace(/[^a-z]/g, "-")}`} className="rounded-full border border-charcoal/15 bg-bone px-4 py-1.5 text-sm font-medium text-charcoal/70">
                   {z}
                 </span>
