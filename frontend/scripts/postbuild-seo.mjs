@@ -32,6 +32,7 @@ const site = await load("site.js");
 const { SERVICES } = await load("services.js");
 const { LOCAL_PAGES } = await load("localPages.js");
 const { ARTICLES } = await load("articles.js");
+const { LEGAL_PAGES } = await load("legal.js");
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const tel = site.SITE.tel;
@@ -48,7 +49,7 @@ const faqHtml = (faq = []) =>
   faq.length
     ? `<section><h2>Questions fréquentes</h2>${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}</section>`
     : "";
-const navHtml = `<nav aria-label="Navigation principale"><a href="/">Accueil</a> <a href="/elagage">Élagage</a> <a href="/taille-de-haie">Taille de haie</a> <a href="/abattage-arbres">Abattage</a> <a href="/entretien-espaces-verts">Espaces verts</a> <a href="/conseils">Conseils</a></nav>`;
+const navHtml = `<nav aria-label="Navigation principale"><a href="/">Accueil</a> <a href="/elagage">Élagage</a> <a href="/taille-de-haie">Taille de haie</a> <a href="/abattage-arbres">Abattage</a> <a href="/entretien-espaces-verts">Espaces verts</a> <a href="/conseils">Conseils</a> <a href="/mentions-legales">Mentions légales</a> <a href="/politique-de-confidentialite">Confidentialité</a></nav>`;
 
 // --- Définition des pages à générer ---------------------------------------
 const pages = [];
@@ -117,6 +118,16 @@ for (const a of ARTICLES) {
   });
 }
 
+for (const l of LEGAL_PAGES) {
+  pages.push({
+    path: "/" + l.slug,
+    title: l.title,
+    description: l.meta,
+    schemas: [site.localBusinessSchema(), site.breadcrumbSchema([{ label: "Accueil", to: "/" }, { label: l.h1 }])],
+    body: `<h1>${esc(l.h1)}</h1><p>${esc(l.intro)}</p>${sectionsHtml(l.sections)}${callBlock()}`,
+  });
+}
+
 // --- Écriture ---------------------------------------------------------------
 // Gabarit : on nettoie d'éventuelles injections d'un précédent passage (script relançable).
 const template = fs
@@ -159,7 +170,7 @@ for (const pg of pages) {
 
 // --- Sitemap ------------------------------------------------------------------
 const today = new Date().toISOString().slice(0, 10);
-const prio = (p) => (p === "/" ? "1.0" : p.startsWith("/conseils/") ? "0.6" : p === "/conseils" ? "0.7" : LOCAL_PAGES.some((l) => `/${l.slug}` === p) ? "0.8" : "0.9");
+const prio = (p) => (p === "/" ? "1.0" : LEGAL_PAGES.some((l) => "/" + l.slug === p) ? "0.3" : p.startsWith("/conseils/") ? "0.6" : p === "/conseils" ? "0.7" : LOCAL_PAGES.some((l) => `/${l.slug}` === p) ? "0.8" : "0.9");
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   pages
