@@ -8,9 +8,11 @@ import ServicePage from "@/pages/ServicePage";
 import LocalPage from "@/pages/LocalPage";
 import BlogIndex from "@/pages/BlogIndex";
 import ArticlePage from "@/pages/ArticlePage";
+import LegalPage from "@/pages/LegalPage";
 import NotFound from "@/pages/NotFound";
 import { SERVICES } from "@/data/services";
 import { LOCAL_PAGES } from "@/data/localPages";
+import { LEGAL_PAGES } from "@/data/legal";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -53,6 +55,9 @@ function App() {
             ))}
             {LOCAL_PAGES.map((p) => (
               <Route key={p.slug} path={`/${p.slug}`} element={<LocalPage page={p} />} />
+            ))}
+            {LEGAL_PAGES.map((p) => (
+              <Route key={p.slug} path={"/" + p.slug} element={<LegalPage page={p} />} />
             ))}
             <Route path="*" element={<NotFound />} />
           </Routes>
