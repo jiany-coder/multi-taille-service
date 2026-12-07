@@ -135,6 +135,7 @@ export default function ServicePage({ service }) {
             {service.cities.map((citySlug) => {
               const city = CITIES.find((c) => c.slug === citySlug);
               const lp = LOCAL_PAGES.find((p) => p.serviceSlug === service.slug && p.citySlug === citySlug);
+              if (!lp || !city) return null;
               return (
                 <Reveal key={citySlug} delay={0.05}>
                   <Link
