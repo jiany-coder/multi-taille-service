@@ -37,7 +37,7 @@ export default function BlogIndex() {
           </h1>
           <FadeIn delay={0.25}>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-bone/75 sm:text-lg">
-              Des conseils de terrain, écrits par des professionnels du Pays d'Auge : quand tailler, comment soigner un pommier, quelle haie choisir. Les premiers articles arrivent prochainement.
+              Des conseils de terrain, écrits par des professionnels du Pays d'Auge : quand tailler, comment soigner un pommier, quelle haie choisir.
             </p>
           </FadeIn>
         </div>
@@ -78,7 +78,7 @@ export default function BlogIndex() {
       <section className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-24">
         <Reveal>
           <p className="max-w-2xl rounded-lg border border-ember/25 bg-ember/5 p-6 text-sm leading-relaxed text-charcoal/75">
-            <span className="font-bold text-forest">Une question en attendant ?</span> Rien ne remplace un diagnostic sur place : appelez-nous au{" "}
+            <span className="font-bold text-forest">Une question sur vos arbres ou votre jardin ?</span> Rien ne remplace un diagnostic sur place : appelez-nous au{" "}
             <a href={SITE.tel} data-testid="blog-call-link" className="font-bold text-ember link-underline">{SITE.phoneDisplay}</a>{" "}
             , appel direct, réponse rapide, devis gratuit.
           </p>
