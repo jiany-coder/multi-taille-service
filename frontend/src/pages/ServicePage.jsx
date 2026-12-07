@@ -12,6 +12,7 @@ import { LOCAL_PAGES } from "@/data/localPages";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Avis } from "@/components/Avis";
 import { articlesFor } from "@/data/related";
+import { PRIX, PRIX_NOTE } from "@/data/prix";
 
 export default function ServicePage({ service }) {
   const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 4);
@@ -95,6 +96,22 @@ export default function ServicePage({ service }) {
           </Reveal>
         ))}
       </section>
+
+      {/* PRIX INDICATIFS */}
+      {PRIX[service.slug] && (
+        <section data-testid={`service-prix-${service.slug}`} className="mx-auto max-w-4xl px-6 pb-20 sm:px-10">
+          <h2 className="font-serif text-3xl font-semibold tracking-tight text-forest sm:text-4xl">Combien coûte {service.name.toLowerCase()} ? Prix indicatifs</h2>
+          <table className="mt-8 w-full border-collapse text-left text-base">
+            <thead><tr className="border-b-2 border-forest/20"><th className="py-3 pr-4 font-semibold text-forest">Prestation</th><th className="py-3 font-semibold text-forest">Prix moyen constaté</th></tr></thead>
+            <tbody>
+              {PRIX[service.slug].map(([p, v]) => (
+                <tr key={p} className="border-b border-charcoal/10"><td className="py-3 pr-4 text-charcoal/80">{p}</td><td className="py-3 font-semibold text-charcoal">{v}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="mt-5 text-sm leading-relaxed text-charcoal/60">{PRIX_NOTE} Appelez le <a href={SITE.tel} className="font-bold text-ember link-underline">{SITE.phoneDisplay}</a> pour votre devis gratuit.</p>
+        </section>
+      )}
 
       {/* DÉROULEMENT */}
       <section data-testid={`service-steps-${service.slug}`} className="border-y border-charcoal/10 bg-cream/60">
