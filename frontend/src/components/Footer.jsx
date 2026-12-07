@@ -53,7 +53,7 @@ export const Footer = () => (
           </a>
           <p className="mt-6 flex items-start gap-2 text-sm text-bone/65">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ember" />
-            Basés à Lisieux — interventions dans tout le Pays d'Auge et la vallée de la Vie.
+            {SITE.name} — {SITE.street}, {SITE.postalCode} {SITE.city}. Interventions dans tout le Pays d'Auge et la vallée de la Vie.
           </p>
           <p className="mt-5 text-xs leading-relaxed text-bone/45">
             {ZONES.join(" · ")}
@@ -62,9 +62,11 @@ export const Footer = () => (
       </div>
       <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-bone/45 sm:flex-row sm:items-center sm:justify-between">
         <span>© 2026 {SITE.name} — Lisieux, Pays d'Auge. Tous droits réservés.</span>
-        <span className="flex gap-5">
+        <span className="flex flex-wrap gap-5">
           <Link to="/" data-testid="footer-home-link" className="link-underline hover:text-bone">Accueil</Link>
           <Link to="/conseils" data-testid="footer-conseils-link" className="link-underline hover:text-bone">Conseils jardin</Link>
+          <Link to="/mentions-legales" data-testid="footer-legal-link" className="link-underline hover:text-bone">Mentions légales</Link>
+          <Link to="/politique-de-confidentialite" data-testid="footer-privacy-link" className="link-underline hover:text-bone">Confidentialité</Link>
         </span>
       </div>
     </div>
