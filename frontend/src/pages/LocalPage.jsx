@@ -16,7 +16,9 @@ import { articlesFor } from "@/data/related";
 export default function LocalPage({ page }) {
   const service = SERVICES_BY_SLUG[page.serviceSlug];
   const sameCity = LOCAL_PAGES.filter((p) => p.citySlug === page.citySlug && p.slug !== page.slug);
-  const sameService = LOCAL_PAGES.filter((p) => p.serviceSlug === page.serviceSlug && p.slug !== page.slug);
+  const sameServiceAll = LOCAL_PAGES.filter((p) => p.serviceSlug === page.serviceSlug && p.slug !== page.slug);
+  const sameServiceNear = sameServiceAll.filter((p) => (page.communes || []).includes(p.city));
+  const sameService = (sameServiceNear.length ? sameServiceNear : sameServiceAll).slice(0, 6);
 
   const schemas = [
     localBusinessSchema(),
@@ -31,7 +33,7 @@ export default function LocalPage({ page }) {
 
   return (
     <>
-      <Seo title={page.title} description={page.meta} path={`/${page.slug}`} schemas={schemas} />
+      <Seo title={page.title} description={page.meta} path={`/${page.slug}`} schemas={schemas} place={`${page.city}, Calvados, Normandie`} />
 
       {/* HERO LOCAL */}
       <section data-testid={`local-hero-${page.slug}`} className="grain bg-forest">
@@ -225,7 +227,7 @@ export default function LocalPage({ page }) {
       </section>
 
       <RelatedLinks title={`Nos conseils pour votre ${page.shortName.toLowerCase()} à ${page.city}`} items={articlesFor(page.serviceSlug, page.slug, 3)} testid={`related-articles-${page.slug}`} />
-      <Avis count={2} offset={page.slug.length % 3} testid={`avis-${page.slug}`} />
+      <Avis count={page.citySlug === "lisieux" ? 2 : 0} offset={page.slug.length % 3} testid={`avis-${page.slug}`} />
 
       <Faq items={page.faq} title={`${page.shortName} à ${page.city} : vos questions`} testid={`faq-local-${page.slug}`} />
 

@@ -56,7 +56,7 @@ function headTags(h, noindex = false) {
     `<meta data-rh="true" name="description" content="${esc(h.desc)}">`,
     `<meta data-rh="true" name="robots" content="${INDEXABLE && !noindex ? "index, follow, max-image-preview:large" : "noindex, nofollow"}">`,
     `<meta data-rh="true" name="geo.region" content="FR-14">`,
-    `<meta data-rh="true" name="geo.placename" content="Lisieux, Calvados, Normandie">`,
+    `<meta data-rh="true" name="geo.placename" content="${esc(h.place || "Lisieux, Calvados, Normandie")}">`,
     `<link data-rh="true" rel="canonical" href="${esc(h.url)}">`,
     `<meta data-rh="true" property="og:type" content="${esc(h.type)}">`,
     `<meta data-rh="true" property="og:title" content="${esc(h.title)}">`,
@@ -113,11 +113,12 @@ for (const url of list) {
 const nf = page("/page-introuvable-404", true); // la 404 ne doit jamais être indexée
 fs.writeFileSync(path.join(buildDir, "404.html"), nf.out);
 
-const today = new Date().toISOString().slice(0, 10);
-const prio = (u) => (u === "/" ? "1.0" : M.services.some((s) => s.url === u) ? "0.9" : u === "/conseils" ? "0.6" : u.startsWith("/conseils/") ? "0.5" : "0.8");
+// lastmod : date de l'article si elle existe, sinon date de la dernière refonte du contenu (stable d'un build à l'autre).
+const SITE_LASTMOD = process.env.SITE_LASTMOD || "2026-12-07";
+const lastmodOf = (u) => (M.articles.find((a) => a.url === u) || {}).date || SITE_LASTMOD;
 fs.writeFileSync(path.join(buildDir, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  list.map((u) => `<url><loc>${SITE}${u === "/" ? "/" : u}</loc><lastmod>${today}</lastmod><priority>${prio(u)}</priority></url>`).join("\n") + `\n</urlset>\n`);
+  list.map((u) => `<url><loc>${SITE}${u === "/" ? "/" : u}</loc><lastmod>${lastmodOf(u)}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
 fs.writeFileSync(path.join(buildDir, "robots.txt"),
   INDEXABLE ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n` : `User-agent: *\nDisallow: /\n`);
 fs.writeFileSync(path.join(buildDir, "llms.txt"), [

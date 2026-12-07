@@ -61,6 +61,10 @@ export const localBusinessSchema = () => ({
   },
   areaServed: ZONES.map((z) => ({ "@type": "City", name: z })),
   priceRange: "€€",
+  sameAs: [
+    "https://www.google.com/search?kgmid=/g/11z13vy6qd",
+    "https://www.pagesjaunes.fr/pros/64183305",
+  ],
 });
 
 export const breadcrumbSchema = (items) => ({
